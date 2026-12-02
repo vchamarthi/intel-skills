@@ -8,7 +8,8 @@ description: >-
   tools that report device memory use. Use when a dpnp script grows in memory
   until it fails, an array lands on an unexpected device, work is split across
   GPUs or queues, or a loop allocates every iteration. Not for reading or writing
-  files (dpnp-io).
+  files (dpnp-io), for choosing or pinning a device before any array exists
+  (dpnp-quickstart), or for a device that is not visible (dpnp-troubleshooting).
 license: Apache-2.0
 compatibility: "Requires dpnp and dpctl. Device memory reporting needs xpu-smi (data center GPUs) or intel_gpu_top (client GPUs)."
 metadata:

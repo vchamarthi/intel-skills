@@ -8,8 +8,9 @@ description: >-
   code or with ONEAPI_DEVICE_SELECTOR, and timing and profiling dpnp against
   NumPy. Use for trying dpnp for the first time, one script on a GPU, forcing
   the CPU, or a benchmark. Not for porting a whole codebase (dpnp-migration),
-  or for errors after the port or a device that is not visible
-  (dpnp-troubleshooting).
+  for errors after the port, an empty device list or an unavailable default
+  device (dpnp-troubleshooting), or for which device an existing array lives on
+  (dpnp-memory).
 license: Apache-2.0
 compatibility: "Requires dpnp and dpctl. GPU execution requires the Intel GPU driver stack and a SYCL-visible device."
 metadata:

@@ -7,7 +7,8 @@ description: >-
   visible, a dpctl device the user did not expect, dpnp code slower than the NumPy
   it replaced, and another library rejecting a dpnp array. Use when one of these
   symptoms shows up. Not for planning a port (dpnp-migration) or for first-time
-  setup (dpnp-quickstart).
+  setup or choosing a device on a working install (dpnp-quickstart), or for
+  which device or queue an existing array lives on (dpnp-memory).
 license: Apache-2.0
 compatibility: "Requires dpnp and dpctl. Install commands assume conda or pip with the Intel channel or index."
 metadata:
