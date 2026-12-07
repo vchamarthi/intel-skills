@@ -250,6 +250,12 @@ function uninstall(name, root, force = false) {
 }
 
 function argValue(args, flag) {
+  const joined = args.find((arg) => arg.startsWith(`${flag}=`));
+  if (joined !== undefined) {
+    const value = joined.slice(flag.length + 1);
+    if (!value) throw new Error(`${flag} requires a value`);
+    return value;
+  }
   const index = args.indexOf(flag);
   if (index === -1) return null;
   const value = args[index + 1];
@@ -290,6 +296,8 @@ function usage(code = 0) {
   intel-skills verify <skill> --target ${Object.keys(INSTALL_TARGETS).join("|")} [--dir <path>]
   intel-skills --version
   intel-skills verify --all --path <skills-dir>
+
+Options that take a value also accept \`--option=value\`.
 
 Every command is a local operation on this checkout: no network, and nothing but node
 is required. \`list\` marks which skills are copies of another repository's work, and
