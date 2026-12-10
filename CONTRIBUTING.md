@@ -242,6 +242,9 @@ python3 tools/run_evals.py --validate            # every evals/evals.json agains
 python3 tools/lint_task_leakage.py --fail-on-leak 5   # only if you wrote a Harbor task
 python3 tools/sync_external.py --check           # only if you imported a skill
 python3 tools/lint_skill_overlap.py --max-overlap 0.75 --min-shared 8 --advisory
+python3 tools/check_retired_claims.py            # claims review already proved wrong
+python3 tools/check_handoffs.py                  # every hand-off names a skill in the catalog
+python3 tools/check_frontmatter_yaml.py          # frontmatter a YAML parser reads as written
 ```
 
 Only `--check-links` and `sync_external.py --check` reach the network. If the offline ones
@@ -368,6 +371,15 @@ Blocking, keyless, and runnable on a fork:
   upstream adds the file; a listed skill that has it fails, so the list only shrinks
 - `skills.sh.json` follows the skills.sh schema, and every skill a bundle names has a
   `skills.yaml` entry
+- no skill, eval or Harbor verifier repeats a claim review already proved wrong; each one is
+  in `tools/retired_claims.json` with the pull request that retired it. Add an entry when a
+  review overturns a statement, so the next copy of it fails here instead of in review
+- a hand-off (`→ **name**`, `` `name` skill``, a list item opening with `` `name` —``) names a
+  skill under `skills/`. Sites from before the check are counted in
+  `tools/handoffs_baseline.json`, which only shrinks. `handoff-ok: <reason>` or
+  `retired-ok: <reason>` on the line or the one above keeps a site
+- the frontmatter is YAML a parser reads as written: an unquoted value holds no `: ` and no
+  ` #`, and quotes are closed. Agents, the skills CLI and the catalog site parse it as YAML
 - the workflows themselves lint clean (`actionlint`, `zizmor`)
 - SkillSpector scores the skill within the threshold its origin is held to — 20 for a skill
   written here, 50 for an imported body — with suppressions and their reasons in
