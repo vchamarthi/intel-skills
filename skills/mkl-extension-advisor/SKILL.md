@@ -214,3 +214,4 @@ established:
 Two things here must never be answered from memory: **the coverage of the
 installed build** (read it from `types`, `__module__`, and `is_patched()`) and
 **the current install channels and package names**, which have already changed.
+
