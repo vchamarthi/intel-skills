@@ -1,0 +1,55 @@
+{
+  "note": "Claims review proved wrong, kept here so they cannot come back. Each entry names the pull request that retired it. tools/check_retired_claims.py reads this file; add an entry when review overturns a statement a skill, an eval or a verifier makes.",
+  "claims": [
+    {
+      "id": "dpnp-cpu-selector-names-opencl",
+      "paths": ["skills/dpnp-*/**", "evaluation/harbor/tasks/dpnp-*/**"],
+      "pattern": "ONEAPI_DEVICE_SELECTOR\\s*=\\s*\\\\?[\"']?opencl:|SyclDevice\\(\\s*\\\\?[\"']opencl:",
+      "must_include": "\\bopencl:cpu\\b",
+      "why": "after pip install dpnp, a selector that names the OpenCL backend leaves no device at all",
+      "fix": "select the CPU with ONEAPI_DEVICE_SELECTOR='*:cpu' or dpctl.SyclDevice(\"cpu\")",
+      "retired_in": ["https://github.com/intel/skills/pull/100", "https://github.com/intel/skills/pull/109"]
+    },
+    {
+      "id": "dpnp-sycl-runtime-wheel",
+      "paths": ["skills/dpnp-*/**", "evaluation/harbor/tasks/dpnp-*/**"],
+      "pattern": "intel-cmplr-lib-rt",
+      "must_include": "intel-cmplr-lib-rt",
+      "why": "the SYCL runtime dpnp needs ships as intel-sycl-rt",
+      "fix": "name intel-sycl-rt (pip install intel-sycl-rt)",
+      "retired_in": ["https://github.com/intel/skills/pull/110"]
+    },
+    {
+      "id": "dpnp-missing-libsycl-is-oserror",
+      "paths": ["skills/dpnp-*/**", "evaluation/harbor/tasks/dpnp-*/**"],
+      "pattern": "OSError[^\\n]{0,60}libsycl|libsycl[^\\n]{0,60}OSError",
+      "why": "a missing libsycl.so fails the extension import, so Python raises ImportError, not OSError",
+      "fix": "say ImportError, and tell 'No module named dpnp' apart from 'libsycl.so.N: cannot open shared object file'",
+      "retired_in": ["https://github.com/intel/skills/pull/110"]
+    },
+    {
+      "id": "dpnp-numpy-copies-implicitly",
+      "paths": ["skills/dpnp-*/**"],
+      "pattern": "implicitly\\s+or\\s+explicitly|does\\s+the\\s+same\\s+thing\\s+implicitly",
+      "why": "NumPy does not copy a dpnp array on its own: numpy.asarray, numpy.save and mixed expressions raise TypeError",
+      "fix": "say the copy is explicit (dpnp.asnumpy) and that implicit conversion raises TypeError",
+      "retired_in": ["https://github.com/intel/skills/pull/113"]
+    },
+    {
+      "id": "esimd-nbarrier-api",
+      "paths": ["skills/esimd-*/**", "skills/xe2-*/**", "evaluation/harbor/tasks/xe2-*/**"],
+      "pattern": "\\binit_nbarrier\\b|\\bnbarrier_role\\b|\\bnbarrier\\s+[A-Za-z_]\\w*\\s*;",
+      "why": "nbarrier, init_nbarrier and nbarrier_role are not in the ESIMD headers",
+      "fix": "use named_barrier_init, named_barrier_signal and named_barrier_wait",
+      "retired_in": ["https://github.com/intel/skills/pull/103"]
+    },
+    {
+      "id": "onetbb-verifier-requires-oneapi-include",
+      "paths": ["evaluation/harbor/tasks/onetbb-*/tests/**"],
+      "pattern": "KEYWORDS\\s*=\\s*\\[[^\\]]*['\"]oneapi/tbb['\"]",
+      "why": "oneTBB installs both <tbb/...> and <oneapi/tbb/...>, so requiring one spelling fails a correct solution",
+      "fix": "accept both spellings, as TBB_INCLUDE in the onetbb verifiers does",
+      "retired_in": ["https://github.com/intel/skills/pull/66"]
+    }
+  ]
+}

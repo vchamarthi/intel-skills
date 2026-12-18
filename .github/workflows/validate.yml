@@ -46,6 +46,24 @@ jobs:
       - name: Eval schema
         run: python3 tools/run_evals.py --validate
 
+      # Mistakes review kept catching, each turned into a rule (tools/gardening.py). They run
+      # even when a step above failed, and the report step sums them up in a few lines.
+      - name: Claims review already proved wrong
+        if: ${{ !cancelled() }}
+        run: GARDENING_RESULTS="$RUNNER_TEMP/gardening" python3 tools/check_retired_claims.py
+
+      - name: Hand-offs name skills in the catalog
+        if: ${{ !cancelled() }}
+        run: GARDENING_RESULTS="$RUNNER_TEMP/gardening" python3 tools/check_handoffs.py
+
+      - name: Frontmatter is valid YAML
+        if: ${{ !cancelled() }}
+        run: GARDENING_RESULTS="$RUNNER_TEMP/gardening" python3 tools/check_frontmatter_yaml.py
+
+      - name: Gardening report
+        if: ${{ !cancelled() }}
+        run: python3 tools/gardening_report.py --results "$RUNNER_TEMP/gardening" >> "$GITHUB_STEP_SUMMARY"
+
       # Standard library only. Counting before running matters: unittest reports a
       # directory with no collected tests as a pass, so a rename that stops discovery
       # would read exactly like a green suite.
